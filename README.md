@@ -42,7 +42,7 @@ VPS Sentinel installs only what you select, keeps inbound access restrictive by 
 Run this on your VPS as root (or with `sudo` available). No cloning required:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && sudo bash install.sh
+sudo -i bash -c "curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh"
 ```
 
 That is it. The command is pinned to release `v1.3.0`: the installer downloads that release's archive and **automatically verifies its SHA-256** against the checksum published in the `checksums` branch. No warnings, no manual hash setup — safe for production.

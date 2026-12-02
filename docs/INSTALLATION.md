@@ -5,7 +5,7 @@
 On a fresh Linux VPS, run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && sudo bash install.sh
+sudo -i bash -c "curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh"
 ```
 
 The command is pinned to release `v1.3.0`. The installer verifies the downloaded archive's SHA-256 against the checksum published in the `checksums` branch before installing anything, so no manual hash setup is needed for production use. A mismatch aborts the install.
@@ -68,10 +68,7 @@ The quick install above is the recommended path for almost everyone. The notes b
 <summary>Show SHA-256 / GPG verification steps</summary>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh
-chmod 700 install.sh
-less install.sh                       # review before running
-sudo bash install.sh                  # pinned release: checksum verified automatically
+sudo -i bash -c "curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && chmod 700 install.sh && less install.sh && bash install.sh"
 ```
 
 For a custom ref or archive, supply the hash explicitly:

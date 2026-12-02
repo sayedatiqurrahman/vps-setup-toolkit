@@ -128,13 +128,13 @@ Release `v1.3.0` is pinned by immutable tag with its SHA-256 published in `check
 Fresh install:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && sudo bash install.sh
+sudo -i bash -c "curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh"
 ```
 
 Upgrade an existing toolkit while preserving configuration and state:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && sudo bash install.sh --install-only
+sudo -i bash -c "curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh" --install-only
 sudo vps-setup status
 sudo vps-setup network status
 ```
