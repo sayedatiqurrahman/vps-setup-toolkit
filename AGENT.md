@@ -42,7 +42,7 @@ git checkout main
 Verify a fresh install reports `1.3.0`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o /tmp/install-v130.sh
+sudo -i bash -c "curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o /tmp/install-v130.sh"
 sudo bash /tmp/install-v130.sh --install-only
 sudo vps-setup --version
 ```
