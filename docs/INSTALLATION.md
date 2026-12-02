@@ -2,17 +2,37 @@
 
 ## Quick install
 
-On a fresh Linux VPS, run:
+Target server must be Linux. Windows/macOS can be used as SSH clients.
+
+**Linux VPS / Linux or macOS shell (on VPS):**
 
 ```bash
+sudo -i bash -c 'curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh'
+```
+
+**Windows PowerShell (SSH to VPS):**
+
+```powershell
+ssh root@your-vps
+sudo -i bash -c 'curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh'
+```
+
+**Windows CMD (SSH to VPS):**
+
+```bat
+ssh root@your-vps
 sudo -i bash -c "curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh"
 ```
 
-The command is pinned to release `v1.3.0`. The installer verifies the downloaded archive's SHA-256 against the checksum published in the `checksums` branch before installing anything, so no manual hash setup is needed for production use. A mismatch aborts the install.
+**Remote one-liner from any SSH client:**
 
-The installer copies the toolkit to `/usr/local/lib/vps-setup-toolkit`, creates `/usr/local/sbin/vps-setup`, and opens the interactive menu. No cloning is needed.
+```bash
+ssh root@your-vps "sudo -i bash -c 'curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh'"
+```
 
-Reopen the menu any time with `sudo vps-setup`.
+Pinned to `v1.3.0`; archive SHA-256 is verified against the published `checksums` branch before install.
+
+The installer copies the toolkit to `/usr/local/lib/vps-setup-toolkit`, creates `/usr/local/sbin/vps-setup`, and opens the interactive menu. Reopen with `sudo vps-setup`.
 
 ## First-run checklist
 
@@ -56,11 +76,12 @@ The quick install above is the recommended path for almost everyone. The notes b
 
 ### Requirements
 
-- **Any Linux OS.** Debian 12/13 and Ubuntu 22.04/24.04 are the primary test matrix; every other Linux distribution is handled with runtime OS detection and best-effort package-manager support.
-- Root access (`sudo`)
-- Bash, `curl`, `tar`, `sha256sum` (or `gpg` for signature verification)
+- **Target server: Linux.** Debian 12/13 and Ubuntu 22.04/24.04 are the primary test matrix; other Linux distros are best-effort via runtime OS detection.
+- **Client to run install command from:** Windows PowerShell/CMD, macOS, or Linux with SSH. The command is executed on the remote Linux VPS.
+- Root access (`sudo`) on the Linux VPS
+- Bash, `curl`, `tar`, `sha256sum` (or `gpg` for signature verification) on the Linux VPS
 - A provider console/rescue access path before changing firewall rules
-- Non-Linux systems are not supported: the toolkit manages Linux packages, services and firewalls and will refuse to run there.
+- Native Windows/macOS server execution is not supported; toolkit manages Linux packages, services, systemd, UFW and nftables.
 
 ### Verified archive install
 

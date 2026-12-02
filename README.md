@@ -39,13 +39,35 @@ VPS Sentinel installs only what you select, keeps inbound access restrictive by 
 
 ## Quick installation
 
-Run this on your VPS as root (or with `sudo` available). No cloning required:
+Run this on your **Linux VPS**. Windows/macOS can be used as client machines to SSH into the VPS; the toolkit itself manages Linux servers only.
+
+**Linux VPS / Linux or macOS client (already on VPS shell):**
 
 ```bash
+sudo -i bash -c 'curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh'
+```
+
+**Windows PowerShell (SSH to VPS, then run):**
+
+```powershell
+ssh root@your-vps
+sudo -i bash -c 'curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh'
+```
+
+**Windows CMD (SSH to VPS, then run):**
+
+```bat
+ssh root@your-vps
 sudo -i bash -c "curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh"
 ```
 
-That is it. The command is pinned to release `v1.3.0`: the installer downloads that release's archive and **automatically verifies its SHA-256** against the checksum published in the `checksums` branch. No warnings, no manual hash setup — safe for production.
+**Remote one-liner from Windows PowerShell / macOS / Linux client:**
+
+```bash
+ssh root@your-vps "sudo -i bash -c 'curl -fsSL https://raw.githubusercontent.com/sayedatiqurrahman/vps-setup-toolkit/v1.3.0/install.sh -o install.sh && bash install.sh'"
+```
+
+Pinned to release `v1.3.0`; installer verifies archive SHA-256 against the published `checksums` branch before install.
 
 The installer places the toolkit in `/usr/local/lib/vps-setup-toolkit`, creates the `vps-setup` launcher, and opens the interactive menu.
 
@@ -271,7 +293,7 @@ A custom ref/archive without a supplied hash or signature is rejected by default
 
 ### Supported systems
 
-**Any Linux OS can run VPS Sentinel.** It reads `/etc/os-release`, detects the OS family, package manager and init system at runtime, and degrades gracefully outside the Debian/Ubuntu test matrix.
+**Target OS (VPS): any Linux server.** It reads `/etc/os-release`, detects OS family, package manager and init system at runtime, and degrades gracefully outside the Debian/Ubuntu test matrix.
 
 | OS family | Package manager | Status |
 |---|---|---|
@@ -283,6 +305,6 @@ A custom ref/archive without a supplied hash or signature is rejected by default
 | Alpine | apk | Best-effort |
 | Unrecognized Linux | auto-detected | Best-effort; missing packages are reported |
 
-Non-Linux systems are refused. Without systemd, the watcher falls back to a managed cron entry. Docker's signed repositories support `amd64`, `arm64`, `armhf`, `i386`, `riscv64` and `s390x`; other architectures use distribution packages.
+**Client OS (run SSH/install command from):** Windows PowerShell/CMD, macOS, or Linux — any system with SSH/curl can trigger the remote Linux install command. Native Windows/macOS server execution is not supported because the toolkit manages Linux packages, systemd, UFW and nftables. Without systemd, the watcher falls back to a managed cron entry. Docker signed repos support `amd64`, `arm64`, `armhf`, `i386`, `riscv64`, `s390x`; other architectures use distro packages.
 
 More detail: [`docs/INSTALLATION.md`](docs/INSTALLATION.md).
